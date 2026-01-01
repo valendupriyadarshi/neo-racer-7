@@ -1,0 +1,5 @@
+<audio id="crashSound" src="crash.mp3"></audio>
+<audio id="nitroSound" src="nitro.mp3"></audio>
+<audio id="levelSound" src="levelup.mp3"></audio>
+<audio id="achievementSound" src="achievement.mp3"></audio>
+<audio id="siuuSound" src="siuu.mp3"></audio>

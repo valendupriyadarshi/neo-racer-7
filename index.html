@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neo Racer - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Neo Racer</h1>
+
+  <!-- Stats: Coins and Level -->
+  <div id="stats">
+    🪙 Coins: <span id="coinCount">0</span>
+    <span id="levelText">Lv 1</span>
+  </div>
+
+  <!-- Start Game Button -->
+  <button id="startBtn">▶ Start Game</button>
+
+  <!-- Background Music & SFX -->
+  <audio id="bgMusic" src="sounds/bg.mp3" loop></audio>
+  <audio id="coinSound" src="sounds/coin.mp3"></audio>
+  <audio id="crashSound" src="sounds/crash.mp3"></audio>
+  <audio id="nitroSound" src="sounds/nitro.mp3"></audio>
+  <audio id="levelSound" src="sounds/levelup.mp3"></audio>
+  <audio id="achievementSound" src="sounds/achievement.mp3"></audio>
+  <audio id="siuuSound" src="sounds/siuu.mp3"></audio>
+
+  <script>
+    // Update Coins and Level on Home Page
+    function updateStats() {
+      let totalCoins = Number(localStorage.getItem("totalCoins")) || 0;
+      document.getElementById("coinCount").innerText = totalCoins;
+
+      let level = Math.floor(totalCoins / 50) + 1; // Level up every 50 coins
+      document.getElementById("levelText").innerText = "Lv " + level;
+    }
+
+    // Run on page load
+    window.onload = updateStats;
+
+    // Start Game Button
+    document.getElementById("startBtn").addEventListener("click", () => {
+      const bgMusic = document.getElementById("bgMusic");
+      bgMusic.volume = 0.4;
+      bgMusic.play().catch(e => console.log("User interaction required"));
+      window.location.href = "game.html"; // Go to game page
+    });
+
+    // Auto-update stats in case coins change
+    setInterval(updateStats, 1000);
+  </script>
+
+</body>
+</html>
+

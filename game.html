@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neo Racer - Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Day/Night Toggle Button -->
+  <button id="dayNightBtn" style="
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 8px 16px;
+    background: cyan;
+    color: #111;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    box-shadow: 0 0 10px #0ff;
+    cursor: pointer;
+    z-index: 10;
+  ">Night Mode</button>
+
+  <canvas id="gameCanvas" width="400" height="600"></canvas>
+
+  <!-- SIUU text -->
+  <div id="siuuText">SIUU!</div>
+
+  <!-- Mobile Buttons -->
+  <div id="mobileControls">
+    <div id="leftBtn" class="controlBtn">◀</div>
+    <div id="rightBtn" class="controlBtn">▶</div>
+  </div>
+
+  <!-- Game Over Popup -->
+  <div id="gameOver">
+    <h2>Game Over!</h2>
+    <button onclick="restartGame()">Continue</button>
+    <button onclick="exitGame()">Exit</button>
+  </div>
+
+  <!-- Background Music & SFX -->
+  <audio id="bgMusic" src="sounds/bg.mp3" loop></audio>
+  <audio id="coinSound" src="sounds/coin.mp3"></audio>
+  <audio id="crashSound" src="sounds/crash.mp3"></audio>
+  <audio id="nitroSound" src="sounds/nitro.mp3"></audio>
+  <audio id="levelSound" src="sounds/levelup.mp3"></audio>
+  <audio id="achievementSound" src="sounds/achievement.mp3"></audio>
+  <audio id="siuuSound" src="sounds/siuu.mp3"></audio>
+
+  <!-- Game JS -->
+  <script src="game.js"></script>
+
+</body>
+</html>
+
+
+
